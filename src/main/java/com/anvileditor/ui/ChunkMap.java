@@ -27,6 +27,8 @@ public class ChunkMap extends Pane {
 
     private static final Color BACKGROUND = Color.web("#1f2a36");
     private static final Color CHUNK = Color.web("#5aa469");
+    private static final Color NETHER_CHUNK = Color.web("#d65f45");
+    private static final Color END_CHUNK = Color.web("#c745d6");
     private static final Color GRID = Color.web("#00000055");
     private static final Color AXIS = Color.web("#ffffff66");
     private static final Color SELECTED = Color.web("#ff5555");
@@ -182,7 +184,11 @@ public class ChunkMap extends Pane {
         long visibleCells = (long) (maxX - minX + 1) * (maxZ - minZ + 1);
 
         // Use whichever loop is smaller: visible cells or saved chunks
-        g.setFill(CHUNK);
+        g.setFill(switch (dimension) {
+            case OVERWORLD -> CHUNK;
+            case NETHER -> NETHER_CHUNK;
+            case END -> END_CHUNK;
+        });
         double gap = cellSize >= 6 ? 1 : 0;
         if (visibleCells < chunks.size()) {
             for (int z = minZ; z <= maxZ; z++) {

@@ -93,6 +93,10 @@
     -fx-background-color: #7cd191;
 }
 
+.status-bar .label {
+    -fx-font-family: "Minecraft Default";
+}
+
 /* Chunk map border */
 .chunk-map {
     -fx-border-color: #4a6f99;

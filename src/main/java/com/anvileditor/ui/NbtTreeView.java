@@ -83,6 +83,7 @@ public class NbtTreeView extends BorderPane {
 
         // Add the panel title and tree to the layout
         title.setStyle("-fx-font-family: \"Minecraft Default\"; -fx-font-size: 18px; -fx-font-weight: bold; -fx-underline: true;");
+        note.setStyle("-fx-font-family: \"Minecraft Default\";");
         note.setWrapText(true);
         note.setManaged(false);
         note.setVisible(false);
