@@ -3,6 +3,7 @@ package com.anvileditor.ui;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 
@@ -17,25 +18,28 @@ public class EditorOptions extends BorderPane {
     private final Button openWorld = new Button("Open World");
     private final Button saveWorld = new Button("Save");
     private final Button backupWorld = new Button("Backup");
+    private final Label darkModeOption = new Label("Dark Mode?");
 
     /**
      * Open, save, and backup options
      */
     public EditorOptions() {
-        // Apply the  styling to the options section
+        // Apply the styling to the options section
         getStyleClass().add("editor-options");
 
-        // Grid to arrange the buttons
+        // Grid to arrange the buttons and label
         GridPane buttonOptions = new GridPane();
         buttonOptions.setAlignment(Pos.CENTER);
         buttonOptions.setHgap(10);
         buttonOptions.setVgap(10);
         buttonOptions.setPadding(new Insets(10));
+        buttonOptions.setTranslateX(75);
 
-        // Apply the fonts to the buttons
+        // Apply the fonts to the buttons and label
         openWorld.getStyleClass().add("option-button");
         saveWorld.getStyleClass().add("option-button");
         backupWorld.getStyleClass().add("option-button");
+        darkModeOption.setStyle("-fx-font-family: \"Minecraft Default\"; -fx-font-size: 16px;");
 
         // Nothing to save or back up until a world is open
         saveWorld.setDisable(true);
@@ -46,8 +50,10 @@ public class EditorOptions extends BorderPane {
         buttonOptions.add(saveWorld, 1, 0);
         buttonOptions.add(backupWorld, 2, 0);
 
-        // Use the grid as the main content of this component to center the buttons
+        // Keep the buttons unchanged and place the label farther right in the window
         setCenter(buttonOptions);
+        setRight(darkModeOption);
+        setMargin(darkModeOption, new Insets(15, 80, 0, 0));
     }
 
     public void setOnOpen(Runnable action) {
