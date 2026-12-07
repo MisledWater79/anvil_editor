@@ -23,13 +23,46 @@
     -fx-text-fill: #000000;
 }
 
-/* Editor options section */
+/* Dark mode switch */
+.dark-mode-switch {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.dark-mode-switch .switch-track {
+    background-color: #777777;
+    -fx-background-color: #777777;
+    -fx-background-radius: 13px;
+}
+
+.dark-mode-switch:selected .switch-track {
+    background-color: #4b9b70;
+    -fx-background-color: #4b9b70;
+}
+
+.dark-mode-switch .switch-thumb {
+    fill: #ffffff;
+    -fx-fill: #ffffff;
+}
+
+/* Editor options section, light mode */
 .editor-options {
     background-color: #7cd191;
     -fx-background-color: #7cd191;
 }
 
-/* Chunk viewer section */
+/* Editor options section, dark mode */
+.dark-mode .editor-options {
+    background-color: #1c3021;
+    -fx-background-color: #1c3021;
+}
+
+/* Chunk viewer section, light mode */
 .chunk-viewer {
     background-color: #afd0fb;
     font-family: "Minecraft Default";
@@ -39,14 +72,89 @@
     -fx-font-size: 16px;
 }
 
+/* Chunk viewer section, dark mode */
+.dark-mode .chunk-viewer {
+    background-color: #2d3c4d;
+    -fx-background-color: #2d3c4d;
+}
+
+/* Chunk tree view, dark mode */
+.dark-mode .tree-view {
+    background-color: #8a8a8a;
+    -fx-background-color: #8a8a8a;
+    -fx-control-inner-background: #8a8a8a;
+}
+
+.dark-mode .tree-cell {
+    background-color: #8a8a8a;
+    -fx-background-color: #8a8a8a;
+    -fx-control-inner-background: #8a8a8a;
+}
+
+.dark-mode .tree-cell:selected {
+    background-color: #505f7e;
+    -fx-background-color: #505f7e;
+    -fx-control-inner-background: #505f7e;
+}
+
+/* Scrollbars in the dark theme for the chunk tree view */
+.dark-mode .chunk-viewer .tree-view .scroll-bar {
+    background-color: #2d3c4d;
+    -fx-background-color: #2d3c4d;
+    -fx-background-insets: 0;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .track {
+    background-color: #2d3c4d;
+    -fx-background-color: #2d3c4d;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .thumb {
+    background-color: #7186aa;
+    -fx-background-color: #7186aa;
+    -fx-background-insets: 2;
+    -fx-background-radius: 4;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .thumb:hover {
+    background-color: #879dc2;
+    -fx-background-color: #879dc2;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .thumb:pressed {
+    background-color: #a7b9d8;
+    -fx-background-color: #a7b9d8;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .increment-button,
+.dark-mode .chunk-viewer .tree-view .scroll-bar .decrement-button {
+    background-color: #2d3c4d;
+    -fx-background-color: #2d3c4d;
+    -fx-background-insets: 0;
+}
+
+.dark-mode .chunk-viewer .tree-view .scroll-bar .increment-arrow,
+.dark-mode .chunk-viewer .tree-view .scroll-bar .decrement-arrow {
+    background-color: #ffffff;
+    -fx-background-color: #ffffff;
+}
+
 /* NBT tree viewer section */
-/* NBT tree panel */
+/* NBT tree panel, light mode */
 .nbt-tree-view {
     background-color: #d395e2;
     -fx-background-color: #d395e2;
 }
 
-/* NBT tree content area, below the title */
+/* NBT tree panel, dark mode */
+.dark-mode .nbt-tree-view {
+    background-color: #412d46;
+    -fx-background-color: #412d46;
+}
+
+/* NBT tree content area, below the title, light mode */
 .nbt-tree .tree-cell {
     background-color: #f5cbff;
     font-family: "Minecraft Default";
@@ -58,11 +166,23 @@
     -fx-font-size: 16px;
 }
 
-/* Selected row */
+/* NBT tree content area, below the title, dark mode */
+.dark-mode .nbt-tree .tree-cell {
+    background-color: #5f4e63;
+    -fx-background-color: #5f4e63;
+}
+
+/* Selected row, light mode */
 .nbt-tree .tree-cell:selected {
     background-color: #6b3a70;
     -fx-background-color: #6b3a70;
     -fx-text-fill: #ffffff;
+}
+
+/* Selected row, dark mode */
+.dark-mode .nbt-tree .tree-cell:selected {
+    background-color: #a366aa;
+    -fx-background-color: #a366aa;
 }
 
 /* Labels inside each row (NBT name, type, and value) */
@@ -88,17 +208,95 @@
     -fx-fixed-cell-size: 24px;
 }
 
-/* Status bar at the bottom of the window */
+/* Status bar at the bottom of the window, light mode */
 .status-bar {
+    background-color: #7cd191;
     -fx-background-color: #7cd191;
 }
 
+/* Status bar at the bottom of the window, dark mode */
+.dark-mode .status-bar {
+    background-color: #1c3021;
+    -fx-background-color: #1c3021;
+}
+
 .status-bar .label {
+    font-family: "Minecraft Default";
     -fx-font-family: "Minecraft Default";
 }
 
-/* Chunk map border */
+/* Chunk map border, light mode */
 .chunk-map {
+    border-color: #4a6f99;
+    border-width: 1;
     -fx-border-color: #4a6f99;
     -fx-border-width: 1;
+}
+
+/* Chunk map border, dark mode */
+.dark-mode .chunk-map {
+    border-color: 59636f;
+    -fx-border-color: #59636f;
+}
+
+/* Dark theme */
+.dark-mode {
+    background-color: transparent;
+    -fx-background-color: transparent;
+}
+
+/* Change the text color for the dark theme */
+.dark-mode .label,
+.dark-mode .tree-cell,
+.dark-mode .combo-box,
+.dark-mode .text-input {
+    -fx-text-fill: #ffffff;
+}
+
+.dark-mode .nbt-tree .tree-cell .label {
+    -fx-text-fill: #ffffff;
+}
+
+/* Scrollbars in the dark theme for the NBT tree view */
+.dark-mode .nbt-tree .scroll-bar {
+    background-color: #412d46;
+    -fx-background-color: #412d46;
+    -fx-background-insets: 0;
+}
+
+.dark-mode .nbt-tree .scroll-bar .track {
+    background-color: #412d46;
+    -fx-background-color: #412d46;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+.dark-mode .nbt-tree .scroll-bar .thumb {
+    background-color: #a366aa;
+    -fx-background-color: #a366aa;
+    -fx-background-insets: 2;
+    -fx-background-radius: 4;
+}
+
+.dark-mode .nbt-tree .scroll-bar .thumb:hover {
+    background-color: #c080c8;
+    -fx-background-color: #c080c8;
+}
+
+.dark-mode .nbt-tree .scroll-bar .thumb:pressed {
+    background-color: #d397da;
+    -fx-background-color: #d397da;
+}
+
+.dark-mode .nbt-tree .scroll-bar .increment-button,
+.dark-mode .nbt-tree .scroll-bar .decrement-button {
+    background-color: #412d46;
+    -fx-background-color: #412d46;
+    -fx-background-insets: 0;
+}
+
+.dark-mode .nbt-tree .scroll-bar .increment-arrow,
+.dark-mode .nbt-tree .scroll-bar .decrement-arrow {
+    background-color: #ffffff;
+    -fx-background-color: #ffffff;
 }

@@ -21,7 +21,7 @@ Currently in development. What works today:
 - **Save** - writes your changes as a new LevelDB log file without modifying the world's existing files. Minecraft applies them the next time the world loads. `level.dat` is replaced safely, with the previous version kept as `level.dat_old`. Saving is blocked while the world is open in Minecraft.
 - **Backup** - saves the world as a `.mcworld` (fancy `.zip`) file that Minecraft can import.
 
-> **Always back up a world before editing it**, and close the world in Minecraft first.
+> **Please remember to always back up a world before editing it**, and close the world in Minecraft first.
 
 ## Quick Start
 

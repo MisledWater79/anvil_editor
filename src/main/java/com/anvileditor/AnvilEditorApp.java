@@ -70,6 +70,14 @@ public class AnvilEditorApp extends Application {
             scene.getStylesheets().add(css.toExternalForm());
         }
 
+        editorOptions.setOnDarkModeChanged(enabled -> {
+            if (enabled) {
+                window.getStyleClass().add("dark-mode");
+            } else {
+                window.getStyleClass().remove("dark-mode");
+            }
+        });
+
         // Configure the window (the controller keeps the title up to date)
         stage.setScene(scene);
 

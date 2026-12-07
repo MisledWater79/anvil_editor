@@ -4,8 +4,14 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
+
+import java.util.function.Consumer;
 
 /**
  * The options for what a user wants to do
@@ -19,6 +25,8 @@ public class EditorOptions extends BorderPane {
     private final Button saveWorld = new Button("Save");
     private final Button backupWorld = new Button("Backup");
     private final Label darkModeOption = new Label("Dark Mode?");
+    private final ToggleButton darkModeSwitch = new ToggleButton();
+    private Consumer<Boolean> onDarkModeChanged = enabled -> { };
 
     /**
      * Open, save, and backup options
@@ -41,6 +49,21 @@ public class EditorOptions extends BorderPane {
         backupWorld.getStyleClass().add("option-button");
         darkModeOption.setStyle("-fx-font-family: \"Minecraft Default\"; -fx-font-size: 16px;");
 
+        Circle switchThumb = new Circle(8);
+        switchThumb.getStyleClass().add("switch-thumb");
+        StackPane switchTrack = new StackPane(switchThumb);
+        switchTrack.getStyleClass().add("switch-track");
+        switchTrack.setPrefSize(46, 26);
+        switchTrack.setPadding(new Insets(3));
+        StackPane.setAlignment(switchThumb, Pos.CENTER_LEFT);
+        darkModeSwitch.getStyleClass().add("dark-mode-switch");
+        darkModeSwitch.setGraphic(switchTrack);
+        darkModeSwitch.setAccessibleText("Toggle dark mode");
+        darkModeSwitch.selectedProperty().addListener((observable, wasSelected, isSelected) -> {
+            StackPane.setAlignment(switchThumb, isSelected ? Pos.CENTER_RIGHT : Pos.CENTER_LEFT);
+            onDarkModeChanged.accept(isSelected);
+        });
+
         // Nothing to save or back up until a world is open
         saveWorld.setDisable(true);
         backupWorld.setDisable(true);
@@ -50,10 +73,16 @@ public class EditorOptions extends BorderPane {
         buttonOptions.add(saveWorld, 1, 0);
         buttonOptions.add(backupWorld, 2, 0);
 
-        // Keep the buttons unchanged and place the label farther right in the window
+        // Keep the buttons unchanged and place the theme control at the right
         setCenter(buttonOptions);
-        setRight(darkModeOption);
-        setMargin(darkModeOption, new Insets(15, 80, 0, 0));
+        HBox darkModeControl = new HBox(8, darkModeOption, darkModeSwitch);
+        darkModeControl.setAlignment(Pos.CENTER);
+        setRight(darkModeControl);
+        setMargin(darkModeControl, new Insets(0, 20, 0, 0));
+    }
+
+    public void setOnDarkModeChanged(Consumer<Boolean> handler) {
+        onDarkModeChanged = handler == null ? enabled -> { } : handler;
     }
 
     public void setOnOpen(Runnable action) {
