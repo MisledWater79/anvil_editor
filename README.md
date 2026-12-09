@@ -53,6 +53,23 @@ If your JDK is installed in a non-standard location, you may need to configure `
 
 Maven and JavaFX dependencies are downloaded automatically when needed. Keep in mind, the first launch may take longer while Maven downloads the required tools and dependencies.<br>
 
+### 3. Run the Tests (optional)
+
+```powershell
+.\mvnw.cmd test
+```
+
+This runs the JUnit tests for the LevelDB reader/writer, world model, NBT code and packaged resources.
+
+### 4. Build a Standalone Jar (optional)
+
+```powershell
+.\mvnw.cmd package
+java -jar target\anvil-editor.jar
+```
+
+`target\anvil-editor.jar` contains the app, its stylesheet, font and icon, and JavaFX, so it runs on any machine with Java 21 and no Maven. JavaFX's native libraries are included for the operating system the jar was built on, so build it on the same OS you want to run it on.
+
 ### Installation Troubleshooting
    - **Java not found:** Install JDK 21 and verify your JAVA_HOME configuration.
    - **Compilation fails:** Check the error output and ensure your repository is up to date.
