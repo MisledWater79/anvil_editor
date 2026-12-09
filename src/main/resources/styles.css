@@ -235,7 +235,7 @@
 
 /* Chunk map border, dark mode */
 .dark-mode .chunk-map {
-    border-color: 59636f;
+    border-color: #59636f;
     -fx-border-color: #59636f;
 }
 
